@@ -9,3 +9,9 @@ variable "project_name" {
   type        = string
   default     = "aws-secure-platform"
 }
+
+variable "nat_enabled" {
+  description = "Create the NAT gateway (costs money, enable only during sessions)"
+  type        = bool
+  default     = false
+}
