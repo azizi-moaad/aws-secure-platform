@@ -23,3 +23,7 @@ output "private_subnet_ids" {
 output "data_subnet_ids" {
   value = module.vpc.data_subnet_ids
 }
+
+output "app_instance_id" {
+  value = aws_instance.app.id
+}
