@@ -15,3 +15,9 @@ variable "nat_enabled" {
   type        = bool
   default     = false
 }
+
+variable "alert_email" {
+  description = "Email address for CloudWatch alarms (empty = no email)"
+  type        = string
+  default     = ""
+}
