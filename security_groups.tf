@@ -1,6 +1,6 @@
 resource "aws_security_group" "alb" {
   name        = "${var.project_name}-alb"
-  description = "ALB: HTTP and HTTPS from the internet"
+  description = "ALB: HTTP from the internet"
   vpc_id      = module.vpc.vpc_id
   tags        = { Name = "${var.project_name}-alb" }
 }
@@ -26,14 +26,6 @@ resource "aws_vpc_security_group_ingress_rule" "alb_http" {
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
-}
-
-resource "aws_vpc_security_group_ingress_rule" "alb_https" {
-  security_group_id = aws_security_group.alb.id
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "tcp"
-  from_port         = 443
-  to_port           = 443
 }
 
 # ALB: out to the app on 8080 only

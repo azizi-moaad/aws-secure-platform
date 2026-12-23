@@ -24,6 +24,10 @@ output "data_subnet_ids" {
   value = module.vpc.data_subnet_ids
 }
 
-output "app_instance_id" {
-  value = aws_instance.app.id
+output "app_url" {
+  value = "http://${aws_lb.app.dns_name}"
+}
+
+output "db_endpoint" {
+  value = aws_db_instance.this.address
 }
